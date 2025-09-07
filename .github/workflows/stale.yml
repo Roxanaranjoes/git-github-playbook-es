@@ -1,0 +1,22 @@
+name: Mark stale issues and PRs
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v9
+        with:
+          days-before-stale: 30
+          days-before-close: 7
+          stale-issue-message: 'Este issue está inactivo desde hace 30 días. Se cerrará en 7 días si no hay actividad.'
+          stale-pr-message: 'Este PR está inactivo desde hace 30 días. Se cerrará en 7 días si no hay actividad.'
+          close-issue-message: 'Cerrado por inactividad.'
+          close-pr-message: 'Cerrado por inactividad.'

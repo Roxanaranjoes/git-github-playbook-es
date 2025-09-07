@@ -1,0 +1,8 @@
+area/docs:
+  - docs/**
+area/workflows:
+  - .github/workflows/**
+area/scripts:
+  - scripts/**
+area/examples:
+  - examples/**

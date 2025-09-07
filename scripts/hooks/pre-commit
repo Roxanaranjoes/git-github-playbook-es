@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Pre-commit: bloquea archivos grandes sin LFS, console.log/debugger y espacios en blanco.
+
+set -euo pipefail
+
+# 1) Bloquear archivos >10MB (no LFS)
+MAX_SIZE=$((10 * 1024 * 1024))
+BIG_FILES=$(git diff --cached --name-only | while read -r f; do
+  [ -f "$f" ] || continue
+  size=$(wc -c < "$f")
+  if [ "$size" -gt "$MAX_SIZE" ]; then
+    echo "$f:$size"
+  fi
+done)
+
+if [ -n "${BIG_FILES}" ]; then
+  echo "Se detectaron archivos >10MB. Usa Git LFS para estos archivos:" >&2
+  echo "$BIG_FILES" | sed 's/:.*$//' >&2
+  exit 1
+fi
+
+# 2) Bloquear console.log / debugger en archivos JS/TS
+JS_CHANGED=$(git diff --cached --name-only -- '*.js' '*.jsx' '*.ts' '*.tsx' || true)
+if [ -n "${JS_CHANGED}" ]; then
+  if grep -RInE --cached 'console\.log|debugger' ${JS_CHANGED} >/dev/null 2>&1; then
+    echo "Se encontró 'console.log' o 'debugger' en cambios JS/TS staged." >&2
+    exit 1
+  fi
+fi
+
+# 3) Espacios en blanco problemáticos
+if ! git diff --check --cached; then
+  echo "Corrige los espacios en blanco señalados arriba." >&2
+  exit 1
+fi
+
+exit 0

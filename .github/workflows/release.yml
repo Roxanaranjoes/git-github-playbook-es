@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate changelog from Conventional Commits
+        id: changelog
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          PREV_TAG=$(git describe --tags --abbrev=0 --match "v*" --exclude "$TAG" 2>/dev/null || echo "")
+          if [ -z "$PREV_TAG" ]; then
+            RANGE=""
+          else
+            RANGE="$PREV_TAG..$TAG"
+          fi
+          echo "Prev tag: $PREV_TAG"
+          echo "Range: $RANGE"
+          echo "## Changelog $TAG" > CHANGELOG_RELEASE.md
+          echo "" >> CHANGELOG_RELEASE.md
+          echo "### Features" >> CHANGELOG_RELEASE.md
+          git log --pretty=format:'- %s (%h)' $RANGE | grep -E '^- feat' || echo "- N/A" >> CHANGELOG_RELEASE.md
+          echo "\n### Fixes" >> CHANGELOG_RELEASE.md
+          git log --pretty=format:'- %s (%h)' $RANGE | grep -E '^- fix' || echo "- N/A" >> CHANGELOG_RELEASE.md
+          echo "\n### Others" >> CHANGELOG_RELEASE.md
+          git log --pretty=format:'- %s (%h)' $RANGE | grep -Ev '^- (feat|fix)' || echo "- N/A" >> CHANGELOG_RELEASE.md
+          echo "changelog<<EOF" >> $GITHUB_OUTPUT
+          cat CHANGELOG_RELEASE.md >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+      - name: Upload changelog artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: changelog-${{ github.ref_name }}
+          path: CHANGELOG_RELEASE.md
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          body: ${{ steps.changelog.outputs.changelog }}

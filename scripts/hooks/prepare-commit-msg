@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Valida que el mensaje de commit siga Convencional Commits.
+# Uso: colocar en .git/hooks/prepare-commit-msg (este archivo) y dar permisos de ejecución.
+
+set -euo pipefail
+
+MSG_FILE="$1"
+
+# Si es un commit merge o rebase, omitir
+if grep -qiE '^(Merge|Revert)' "$MSG_FILE" 2>/dev/null; then
+  exit 0
+fi
+
+FIRST_LINE=$(head -n1 "$MSG_FILE" | tr -d '\r')
+
+REGEX='^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([a-z0-9-]+\))?(!)?: .{1,72}$'
+
+if echo "$FIRST_LINE" | grep -Eq "$REGEX"; then
+  exit 0
+fi
+
+cat <<'EOF'
+El mensaje de commit no cumple con Conventional Commits.
+
+Formato: tipo(scope opcional)!: resumen breve (≤72 chars)
+Tipos: build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test
+
+Ejemplos válidos:
+  feat(api): agrega búsqueda de clientes
+  fix(auth)!: invalida tokens antiguos
+  docs: mejora README
+EOF
+
+exit 1

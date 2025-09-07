@@ -1,0 +1,69 @@
+# General
+*.log
+*.tmp
+*.swp
+*.swo
+*.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+dist/
+build/
+out/
+coverage/
+.cache/
+.vscode/
+.idea/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.yarn/
+.pnp*
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+.tox/
+pip-wheel-metadata/
+.coverage*
+htmlcov/
+
+# Java
+*.class
+.gradle/
+build/
+target/
+.project
+.classpath
+.settings/
+.mvn/
+
+# Go
+bin/
+pkg/
+*.test
+*.out
+
+# OS/Editor
+.DS_Store
+*.iml
+.history
+
+# Git
+.git-credentials
+*.orig
+
+# LFS
+.gitattributes
+# Nota: si usas LFS, añade patrones en .gitattributes

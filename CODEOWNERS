@@ -1,0 +1,6 @@
+# Asigna dueños de código. Ajusta los equipos/usuarios a tu organización.
+# Formato: patrón  propietarios
+
+* @equipo-core
+/frontend/ @frontend-leads
+/infra/ @ops-team
