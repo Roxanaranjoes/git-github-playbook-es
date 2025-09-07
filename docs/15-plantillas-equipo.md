@@ -2,6 +2,8 @@
 
 Adapta este playbook a tu organización:
 
+_Nota de idioma: puedes usar español o inglés; mantén consistencia con el equipo/repositorio._
+
 - Cambia `CODEOWNERS` con tus equipos (`@equipo-core`, `@frontend-leads`, `@ops-team`).
 - Ajusta `labeler.yml` con paths y etiquetas reales.
 - Define políticas de revisión (número de LGTMs, quién aprueba).

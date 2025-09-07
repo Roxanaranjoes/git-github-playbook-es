@@ -1,5 +1,7 @@
 # Git avanzado
 
+_Nota de idioma: puedes usar español o inglés; mantén consistencia con el equipo/repositorio._
+
 ## Stash (incluye --patch)
 
 ```

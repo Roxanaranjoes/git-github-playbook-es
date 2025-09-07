@@ -1,5 +1,7 @@
 # Versionado y lanzamientos
 
+_Nota de idioma: puedes usar español o inglés; mantén consistencia con el equipo/repositorio._
+
 ## SemVer
 
 - MAJOR: cambios incompatibles (breaking changes)

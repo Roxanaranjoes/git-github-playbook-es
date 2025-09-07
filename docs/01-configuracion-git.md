@@ -1,5 +1,7 @@
 # Configuración de Git
 
+_Nota de idioma: puedes usar español o inglés; mantén consistencia con el equipo/repositorio._
+
 ## Identidad y rama por defecto
 
 ```

@@ -1,5 +1,7 @@
 # Alias y helpers útiles
 
+_Nota de idioma: puedes usar español o inglés; mantén consistencia con el equipo/repositorio._
+
 Ejecuta `scripts/setup-git-aliases.sh` para instalarlos globalmente.
 
 ## Lista sugerida

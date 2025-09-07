@@ -1,5 +1,7 @@
 # Comandos esenciales de Git
 
+_Nota de idioma: puedes usar español o inglés; mantén consistencia con el equipo/repositorio._
+
 ## Inicio de proyecto
 
 ```

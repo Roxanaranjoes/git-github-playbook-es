@@ -1,5 +1,7 @@
 # Troubleshooting
 
+_Nota de idioma: puedes usar español o inglés; mantén consistencia con el equipo/repositorio._
+
 ## "Your branch and 'origin/main' have diverged"
 
 - Revisa tu intención. Suele resolverse con rebase:

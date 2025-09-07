@@ -7,6 +7,8 @@ git remote -v
 git remote add origin git@github.com:tu-org/proyecto.git
 ```
 
+_Nota de idioma: puedes usar español o inglés; mantén consistencia con el equipo/repositorio._
+
 ## Traer cambios
 
 ```

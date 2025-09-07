@@ -11,6 +11,8 @@
 - Para preservar un grupo de cambios como unidad.
 - En proyectos que prefieren ver el contexto de una rama.
 
+_Nota de idioma: puedes usar español o inglés; mantén consistencia con el equipo/repositorio._
+
 ## Resolver conflictos
 
 ```

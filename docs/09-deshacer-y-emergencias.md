@@ -1,5 +1,7 @@
 # Deshacer y emergencias
 
+_Nota de idioma: puedes usar español o inglés; mantén consistencia con el equipo/repositorio._
+
 ## Reflog (tu salvavidas)
 
 ```

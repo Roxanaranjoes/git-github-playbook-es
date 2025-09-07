@@ -67,5 +67,6 @@ jobs:
         
       - uses: actions/upload-artifact@v4
         with:
-          name: sample-artifact
+          # Use a unique name per matrix job to avoid 409 conflicts in v4
+          name: sample-artifact-${{ matrix.language }}
           path: artifact.txt

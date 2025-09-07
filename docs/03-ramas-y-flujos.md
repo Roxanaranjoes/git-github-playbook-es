@@ -1,5 +1,7 @@
 # Ramas y flujos de trabajo
 
+_Nota de idioma: puedes usar español o inglés; mantén consistencia con el equipo/repositorio._
+
 ## Trunk-Based (recomendado)
 
 - Una rama principal (`main`) siempre verde.

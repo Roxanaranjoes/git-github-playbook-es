@@ -1,5 +1,7 @@
 # Índice de Documentación
 
+_Nota de idioma: puedes usar español o inglés; mantén consistencia con el equipo/repositorio._
+
 1. 01-configuracion-git.md
 2. 02-comandos-esenciales.md
 3. 03-ramas-y-flujos.md

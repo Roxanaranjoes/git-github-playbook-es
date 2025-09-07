@@ -1,5 +1,7 @@
 # Pull Requests y revisiones
 
+_Nota de idioma: puedes usar español o inglés; mantén consistencia con el equipo/repositorio._
+
 ## Plantillas y checklist
 
 Usa `.github/PULL_REQUEST_TEMPLATE.md` con:

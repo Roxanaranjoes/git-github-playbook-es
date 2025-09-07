@@ -2,6 +2,8 @@
 
 Formato: `tipo(scope opcional)!: resumen breve`
 
+Idioma: puedes escribir los mensajes en español o en inglés. Mantén consistencia usando el idioma predominante del repositorio/equipo.
+
 ## Tipos
 
 - feat: nueva funcionalidad
@@ -34,6 +36,20 @@ Permite filtrar resultados por estado y fecha.
 fix(auth)!: invalida tokens al rotar claves
 
 BREAKING CHANGE: los tokens previos dejan de ser válidos.
+```
+
+Ejemplos en inglés
+
+```
+feat(api): add search endpoint
+
+Allows filtering results by status and date.
+```
+
+```
+fix(auth)!: invalidate tokens on key rotation
+
+BREAKING CHANGE: previous tokens become invalid.
 ```
 
 ## Ejemplos malos
